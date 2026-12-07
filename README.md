@@ -11,9 +11,18 @@ SPDX-License-Identifier: AGPL-3.0-only
 
 **Modular Identity & Access Management**
 
-Nubus is a modular open-source solution for centralized Identity & Access Management (IAM) in organizations. It enables the management of user identities, access rights, and applications via a central web portal. Users benefit from integrated Single Sign-On (SSO), allowing seamless access to connected systems without repeated logins.
+Nubus is a modular open-source solution
+for centralized Identity & Access Management (IAM) in organizations.
+It enables the management of user identities, access rights, and applications
+via a central web portal.
+Users benefit from integrated Single Sign-On (SSO),
+allowing seamless access to connected systems without repeated logins.
 
-Nubus supports operation in cloud environments, on-premises, and within hybrid IT infrastructures. Built on open standards, the solution is designed for use in privacy-sensitive environments. Univention provides maintenance, support, and project-based services for Nubus.
+Nubus supports operation in cloud environments, on-premises,
+and within hybrid IT infrastructures.
+Built on open standards,
+the solution is designed for use in privacy-sensitive environments.
+Univention provides maintenance, support, and project-based services for Nubus.
 
 <img src="images/nubus-portal-en.png" alt="Screenshots Univention Nubus Portal and User Management of Univention Management Console" />
 
@@ -31,25 +40,35 @@ Nubus supports operation in cloud environments, on-premises, and within hybrid I
 
 **More**
 
-Nubus is designed for organizations with growing needs for centralized identity and access management. It extends existing IT infrastructures with standardized access control and user management.
+Nubus is designed for organizations
+with growing needs for centralized identity and access management.
+It extends existing IT infrastructures
+with standardized access control and user management.
 
 Learn more about Nubus on our website:
 https://www.univention.com/products/nubus/
 
 ## About This Repository
 
-The source code of Univention Nubus is distributed across several repositories following the modular architecture of Nubus. This repository collects "meta information" to give an overview about the sources of Nubus and Nubus itself. You won't find any source code here.
+The source code of Univention Nubus is distributed across several repositories
+following the modular architecture of Nubus.
+This repository collects "meta information"
+to give an overview about the sources of Nubus and Nubus itself.
+You won't find any source code here.
 
 ## Install Univention Nubus
 
 Univention Nubus supports two deployment methods:
-* On *physical hardware or as virtual machine*, one can install Univention Corporate Server (UCS) which includes all modules of Univention Nubus. 
+* On *physical hardware or as virtual machine*,
+  one can install Univention Corporate Server (UCS)
+  which includes all modules of Univention Nubus. 
   * The process is described in the Operations Manual for UCS: 
     https://docs.software-univention.de/n/en/docs/manual.html
   * Release Notes can be found in:
     https://docs.software-univention.de/n/en/docs/release-notes.html
 
-* On *Kubernetes*, one can install Univention Nubus using the provided Helm charts. 
+* On *Kubernetes*,
+  one can install Univention Nubus using the provided Helm charts. 
   * The process is described in the Nubus for Kubernetes Operations Manual: 
     https://docs.software-univention.de/nubus-kubernetes-operation/latest/en/index.html
   * Release Notes can be found in:
@@ -57,7 +76,11 @@ Univention Nubus supports two deployment methods:
 
 ## Univention Core Nubus Components and their Repositories
 
-This section only briefly describes the modules of Univention Nubus to link to the main source repositories. More information about the software architecture of Univention Nubus is documented here: https://docs.software-univention.de/nubus-kubernetes-architecture/latest/en/index.html
+This section only briefly describes the modules of Univention Nubus
+to link to the main source repositories.
+More information about the software architecture of Univention Nubus
+is documented here:
+https://docs.software-univention.de/nubus-kubernetes-architecture/latest/en/index.html
 
 | Nubus Component                          | Description                                                  | Source Code |
 | ---------------------------------------- | ------------------------------------------------------------ | ----------- |
@@ -73,17 +96,39 @@ This section only briefly describes the modules of Univention Nubus to link to t
 
 ## Univention Nubus Extensions and Packaged Integrations
 
-Univention Nubus provides various APIs for extension and preconfiguration during deployments. These are often used to add functionality to connect Applications to the IAM. For better maintainability, such extensions can be bundled as "Packaged Integrations", which combine code like Plugins or Connectors with preconfiguration of Nubus and deployment automation. These packaged integrations are not listed here, entrypoints are:
+Univention Nubus provides various APIs
+for extension and preconfiguration during deployments.
+These are often used to add functionality to connect Applications to the IAM.
+For better maintainability,
+such extensions can be bundled as "Packaged Integrations",
+which combine code like Plugins or Connectors
+with preconfiguration of Nubus and deployment automation.
+These packaged integrations are not listed here,
+entrypoints are:
 
-* Packaged Integrations available for Kubernetes: https://docs.software-univention.de/n/en/docs/packaged-integrations.html
-* Packaged Integrations available for UCS: https://www.univention.com/products/app-catalog/
+* Packaged Integrations available for Kubernetes:
+  https://docs.software-univention.de/n/en/docs/packaged-integrations.html
+* Packaged Integrations available for UCS:
+  https://www.univention.com/products/app-catalog/
 
 ## Contributing
 
-Currently the easiest way to contribute to Univention Nubus is following the [contributing guide](https://github.com/univention/univention-corporate-server/blob/5.2-3/CONTRIBUTING.md) and the [Code of Conduct contains guidelines](https://github.com/univention/univention-corporate-server/blob/5.2-3/CONTRIBUTING.md#code-of-conduct) we expect project participants to adhere to provided on Github.
+Currently. the easiest way to contribute to Univention Nubus
+is following the
+[contributing guide](https://github.com/univention/univention-corporate-server/blob/5.2-3/CONTRIBUTING.md)
+and the
+[Code of Conduct contains guidelines](https://github.com/univention/univention-corporate-server/blob/5.2-3/CONTRIBUTING.md#code-of-conduct)
+we expect project participants to adhere to
+provided on Github.
 
-Information about the software used and the various APIs provided can be found in the [Documentation provided for Sofware Developers](https://docs.software-univention.de/n/en/developers.html#page-developers).
+Information about the software used and the various APIs provided
+can be found in the
+[Documentation provided for Sofware Developers](https://docs.software-univention.de/n/en/developers.html#page-developers).
 
 ## License
 
-Univention Nubus is built on top of many existing open source projects which use their own licenses. The source code of all parts written by Univention is licensed under the AGPLv3 if not stated otherwise directly in the source code. Please see the individual repositories for more information.
+Univention Nubus is built on top of many existing open source projects
+which use their own licenses.
+The source code of all parts written by Univention is licensed under the AGPLv3
+if not stated otherwise directly in the source code.
+Please see the individual repositories for more information.
