@@ -79,22 +79,24 @@ Univention Nubus supports two deployment methods:
 
 ## Univention Nubus core components and their repositories
 
-This section only briefly describes the modules of Univention Nubus
-to link to the main source repositories.
+This section briefly describes the modules of Univention Nubus
+and links to the main source repositories and issue trackers.
 For more information about the software architecture of Univention Nubus,
 see the [Nubus for Kubernetes - Architecture Manual](https://docs.software-univention.de/nubus-kubernetes-architecture/latest/en/index.html).
 
-| Nubus component                          | Description                                                  | Source code |
-| ---------------------------------------- | ------------------------------------------------------------ | ----------- |
-| **Identity Store and Directory Service** | Stores RFC-compliant information about identities (users) and groups, as well as other information about the IT environment. Is a preconfigured deployment of OpenLDAP, including management of LDAP replication and schemas. | [Sources](https://github.com/univention/univention-corporate-server/tree/5.2-3/management/univention-ldap), [Docker and Helm](https://github.com/univention/container-ldap) |
-| **Identity Provider**                    | Provides authentication, federation, and partial authorization services based on open standards, with a focus on SAML and OpenID Connect. Supports federation with other identity providers. Is a preconfigured deployment of Keycloak. | [Sources and Docker](https://github.com/univention/univention-keycloak-app), [Helm](https://github.com/univention/univention-keycloak-helm) |
-| **Directory Manager**                    | Manages the content of the Identity Store, the OpenLDAP-based Directory Service. Provides APIs to manage the objects in the Directory Service ("CRUD" operations) and APIs to extend the capabilities (add more attributes to existing objects or add new objects to be managed). Is Python-based software implemented by Univention as Univention Directory Manager (UDM). | [Source](https://github.com/univention/univention-corporate-server/tree/5.2-3/management/univention-directory-manager-rest), [Docker and Helm](https://github.com/univention/container-udm-rest) |
-| **Authorization Service**                | API helper to allow fine-grained authorization on APIs. Focused on internal use cases (APIs of Directory Manager, Portal, Self Service, and other components using the Univention Management Stack), but also available to other applications. Uses a preconfigured "Open Policy Agent" as backend. | [Sources](https://github.com/univention/guardian), [Helm](https://github.com/univention/guardian-helm) |
-| **Provisioning Service**                 | Post-processing of events in Univention Nubus, focused on post-processing operations initiated in the Directory Manager. The service is extensible with plugins and allows implementing individual, asynchronous back-end tasks after events or changes have happened, for example, informing an application's API about CRUD operations on users and groups. Uses a preconfigured "NATS" as backend. | [Sources](https://github.com/univention/provisioning-api), [NATS Helm chart](https://github.com/univention/nats-helm) |
-| **Intercom Service**                     | Connects back-end APIs and their consumers with transparent authentication for different authentication standards and methods. | [Sources](https://github.com/univention/intercom-service) |
-| **Management UI**                        | User-friendly UI to access the functionality of the Directory Manager component and other modules. Focus is on administrative and user helpdesk tasks. Can be extended with additional modules. Implemented as UMC with a Python backend and Dojo and Vue.js frontends. | [Sources](https://github.com/univention/univention-corporate-server/tree/5.2-3/management/univention-management-console), [Docker and Helm](https://github.com/univention/container-umc) |
-| **End User Self Service**                | User-friendly end-user UI to access personal information and settings stored in the Directory Manager component. Allows end users to change settings like contact information or avatar pictures. Is a frontend to UMC. | [Sources](https://github.com/univention/univention-corporate-server/tree/5.2-3/management/univention-self-service) |
-| **Portal**                               | User-friendly web portal for end users to get an overview of the applications and services available to them. Eases the access using web-based SSO, integrates the Self Service, the Management UI, and optionally other web UIs. Has APIs to interact with applications to present additional information to the end user, like action items waiting for the current user in an application. Is mainly a frontend implemented using Vue.js. | [Sources](https://github.com/univention/univention-portal) |
+| Nubus component                          | Description                                                  | Links |
+| ---------------------------------------- | ------------------------------------------------------------ | ----- |
+| **Identity Store and Directory Service** | Stores RFC-compliant information about identities (users) and groups, as well as other information about the IT environment. Is a preconfigured deployment of OpenLDAP, including management of LDAP replication and schemas. | [Source](https://github.com/univention/univention-corporate-server/tree/HEAD/management/univention-ldap), [Docker, Helm](https://github.com/univention/container-ldap), [Issues](https://github.com/univention/container-ldap/issues) |
+| **Identity Provider**                    | Provides authentication, federation, and partial authorization services based on open standards, with a focus on SAML and OpenID Connect. Supports federation with other identity providers. Is a preconfigured deployment of Keycloak. | [Source, Docker, Helm](https://github.com/univention/univention-keycloak-app), [Issues](https://github.com/univention/univention-keycloak-app/issues) |
+| **Directory Manager**                    | Manages the content of the Identity Store, the OpenLDAP-based Directory Service. Provides APIs to manage the objects in the Directory Service ("CRUD" operations) and APIs to extend the capabilities (add more attributes to existing objects or add new objects to be managed). Is Python-based software implemented by Univention as Univention Directory Manager (UDM). | [Source](https://github.com/univention/univention-corporate-server/tree/HEAD/management/univention-directory-manager-rest), [Docker, Helm](https://github.com/univention/container-udm-rest), [Issues](https://github.com/univention/container-udm-rest/issues) |
+| **Authorization Service**                | API helper to allow fine-grained authorization on APIs. Focused on internal use cases (APIs of Directory Manager, Portal, Self Service, and other components using the Univention Management Stack), but also available to other applications. Uses a preconfigured "Open Policy Agent" as backend. | [Source, Docker, Helm](https://github.com/univention/guardian), [Issues](https://github.com/univention/guardian/issues), [Cerbos fork](https://github.com/univention/cerbos) |
+| **Provisioning Service**                 | Post-processing of events in Univention Nubus, focused on post-processing operations initiated in the Directory Manager. The service is extensible with plugins and allows implementing individual, asynchronous back-end tasks after events or changes have happened, for example, informing an application's API about CRUD operations on users and groups. Uses a preconfigured "NATS" as backend. | [Source, Docker, Helm](https://github.com/univention/provisioning-api), [Issues](https://github.com/univention/provisioning-api/issues), [NATS Helm](https://github.com/univention/nats-helm) |
+| **Intercom Service**                     | Connects back-end APIs and their consumers with transparent authentication for different authentication standards and methods. | [Source, Docker, Helm](https://github.com/univention/intercom-service), [Issues](https://github.com/univention/intercom-service/issues) |
+| **Management UI**                        | User-friendly UI to access the functionality of the Directory Manager component and other modules. Focus is on administrative and user helpdesk tasks. Can be extended with additional modules. Implemented as UMC with a Python backend and Dojo and Vue.js frontends. | [Source](https://github.com/univention/univention-corporate-server/tree/HEAD/management/univention-management-console), [Docker, Helm](https://github.com/univention/container-umc), [Issues](https://github.com/univention/container-umc/issues) |
+| **End User Self Service**                | User-friendly end-user UI to access personal information and settings stored in the Directory Manager component. Allows end users to change settings like contact information or avatar pictures. Is a frontend to UMC. | [Source](https://github.com/univention/univention-corporate-server/tree/HEAD/management/univention-self-service), [Docker, Helm](https://github.com/univention/univention-portal), [Issues](https://github.com/univention/univention-portal/issues) |
+| **Portal**                               | User-friendly web portal for end users to get an overview of the applications and services available to them. Eases the access using web-based SSO, integrates the Self Service, the Management UI, and optionally other web UIs. Has APIs to interact with applications to present additional information to the end user, like action items waiting for the current user in an application. Is mainly a frontend implemented using Vue.js. | [Source, Docker, Helm](https://github.com/univention/univention-portal), [Issues](https://github.com/univention/univention-portal/issues) |
+
+<!-- TODO: Update link for issues of UMC, UDM, and Self Service to the UCS-issues page, once the UCS issues are activated. -->
 
 ## Univention Nubus extensions and packaged integrations
 
@@ -113,14 +115,50 @@ You can find them at the following locations:
 
 ## Contributing
 
+Open source thrives on collaboration.
+Univention welcomes contributions from developers, administrators, integrators,
+and everyone interested in digital sovereignty.
+
+You can contribute in the following ways:
+
+* Improving code and documentation
+* Reporting bugs and suggesting improvements,
+  see the [section on reporting](#report-bugs-and-suggest-improvements)
+* Developing integrations and extensions,
+  see the [developer and API documentation](https://docs.software-univention.de/n/en/developers.html)
+* Sharing feedback and experiences with the community
+  in the [Community Forum](https://help.univention.com/)
+
 To contribute to Univention Nubus,
-follow the [contributing guide](https://github.com/univention/univention-corporate-server/blob/5.2-3/CONTRIBUTING.md)
-on GitHub.
-The [Code of Conduct](https://github.com/univention/univention-corporate-server/blob/5.2-3/CONTRIBUTING.md#code-of-conduct)
+follow the [contributing guide](https://github.com/univention/univention-corporate-server/blob/HEAD/CONTRIBUTING.md).
+The [Code of Conduct](https://github.com/univention/univention-corporate-server/blob/HEAD/CONTRIBUTING.md#code-of-conduct)
 contains the guidelines that Univention expects project participants to follow.
 
-For information about the software used and the various APIs provided,
-see the [documentation for software developers](https://docs.software-univention.de/n/en/developers.html#page-developers).
+### Report bugs and suggest improvements
+
+Univention appreciates bug reports, improvement proposals, and pull requests.
+
+You can create a bug report or an improvement suggestion for Nubus and any of its components
+here in the [Nubus repository](https://github.com/univention/Nubus/issues).
+Univention might then move the issue to the repository where it belongs.
+Alternatively, create an issue in the GitHub repository of the respective component.
+The table in
+[Univention Nubus core components and their repositories](#univention-nubus-core-components-and-their-repositories)
+links to the issue page of each component.
+
+To report bugs or suggest improvements for UCS,
+use the [Univention Bugzilla](https://forge.univention.org/bugzilla/enter_bug.cgi) bug tracker.
+Bugzilla requires a free account.
+<!-- TODO: Link to "https://github.com/univention/univention-corporate-server/issues", once the UCS issues are activated. -->
+
+To report bugs or suggest improvements for UCS@school,
+see the [UCS@school contributing guide](https://github.com/univention/ucs-school/blob/HEAD/CONTRIBUTING.md).
+
+GitHub issues are public.
+To report a security vulnerability,
+create a bug report in the [Univention Bugzilla](https://forge.univention.org/bugzilla/enter_bug.cgi) bug tracker instead,
+optionally with a patch,
+and select the `univentionstaff` checkbox.
 
 ## License
 
